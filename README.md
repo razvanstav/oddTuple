@@ -14,7 +14,7 @@ The site includes Romanian and English copy, original pixel art, opt-in Web Audi
 
 ### Publishing checklist
 
-- Replace the example email, company registration, address and studio story in `index.html` and `privacy.js`. Confirm the privacy notice, providers, retention periods and terms before publishing.
+- Replace the example company registration, registered office and studio story in `index.html` and `privacy.js`. Confirm the privacy notice, providers, retention periods and terms before publishing.
 - Serve `index.html`, `style.css`, `privacy.css`, `main.js`, `privacy.js`, `assets/` and `games/` together over HTTPS. Set an absolute `og:image` URL for the final domain.
 - Verify the [ANPC consumer link](https://www.anpc.ro/), [SAL artwork](https://www.anpc.ro/sal) and [SAL destination](https://reclamatiisal.anpc.ro/). The footer uses ANPC’s own online pictogram at 250 × 50 CSS pixels.
 - Check the consent choices in a clean browser. The first-party cookie `ot_consent` remembers the choice for 180 days. Language and high scores are stored locally only with permission. In a file preview, the choice itself uses local storage. All fonts, games and images are served locally.

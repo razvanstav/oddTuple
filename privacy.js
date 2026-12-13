@@ -144,13 +144,13 @@
         <p>Sediul social<br>${locationRO}</p>
         <p>CUI 00000000<br>Reg. com. J00/0000/2026</p>
         <p>Contact<br>${address}</p>
-        <p class="draft">Date demonstrative. Identitatea juridică, sediul și adresa de contact urmează să fie confirmate.</p>`],
+        <p class="draft">Date demonstrative. Identitatea juridică și sediul urmează să fie confirmate.</p>`],
       en: ['Company details', `
         <h3>${company}</h3>
         <p>Registered office<br>${locationEN}</p>
         <p>Tax ID 00000000<br>Trade register J00/0000/2026</p>
         <p>Contact<br>${address}</p>
-        <p class="draft">Sample details. The legal identity, address and contact information are pending confirmation.</p>`]
+        <p class="draft">Sample details. The legal identity and registered office are pending confirmation.</p>`]
     },
     cookies: {
       ro: ['Politica de cookie-uri', `
