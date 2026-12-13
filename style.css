@@ -1,0 +1,315 @@
+@font-face {
+  font-family: Sora; font-style: normal; font-weight: 100 800; font-display: swap;
+  src: url(assets/fonts/sora-latin-wght-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Sora; font-style: normal; font-weight: 100 800; font-display: swap;
+  src: url(assets/fonts/sora-latin-ext-wght-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+0300-036F,U+1E00-1EFF;
+}
+@font-face {
+  font-family: Arcade; font-display: swap;
+  src: url(assets/fonts/press-start-2p-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Arcade; font-display: swap;
+  src: url(assets/fonts/press-start-2p-latin-ext-400-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+0300-036F,U+1E00-1EFF;
+}
+:root {
+  color-scheme: dark;
+  --night: #050d25;
+  --white: #f4f6fa;
+  --cyan: #00e5ff;
+  --coral: #ff5a36;
+  --obsidian: #0d111c;
+  --body: #c7d2ec;
+  --edge: clamp(24px, 5.2vw, 130px);
+  --inset: clamp(30px, 8vw, 208px);
+  --bar: clamp(84px, 7.7vw, 124px);
+  --cut: polygon(0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px));
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 70px }
+body { margin: 0; background: var(--night); color: var(--white); font: 500 16px/1.6 Sora, sans-serif }
+a, button { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+button { font: inherit; border: 0; padding: 0; cursor: pointer; background: none }
+button:disabled { opacity: .38; cursor: default }
+a:focus-visible, button:focus-visible, canvas:focus-visible { outline: 3px solid var(--cyan); outline-offset: 5px }
+a, button, .icon-btn svg { transition: color .16s, transform .16s, background-color .16s }
+a:active, button:active:not(:disabled) { transform: translateY(2px) }
+img, svg { display: block; max-width: 100%; height: auto }
+svg { fill: currentColor; width: 1.25em; height: 1.25em; flex: none }
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden }
+[hidden] { display: none !important }
+h1,h2,h3,p { margin: 0 }
+.outer { margin-inline: var(--edge) }
+.wrap { margin-inline: auto; width: min(100% - 2 * var(--inset), 1550px) }
+.skip { position: fixed; top: -100px; left: 20px; z-index: 20; padding: 12px; color: var(--night); background: white }
+.skip:focus { top: 20px }
+
+/* Navigation */
+#header { position: fixed; z-index: 10; inset: 0 0 auto; transition: background-color .22s }
+.bar, nav, .brand, .utilities, #lang, .icon-btn { display: flex; align-items: center }
+.bar { position: relative; height: var(--bar); justify-content: space-between; transition: height .22s }
+#header.scrolled, #header.open { background: var(--night); box-shadow: 0 1px 0 #92c1ff20 }
+.scrolled .bar { height: 70px }
+.brand { min-height: 48px; gap: clamp(9px, .85vw, 16px) }
+.brand img:first-child { width: clamp(48px, 4.65vw, 82px) }
+.brand img:last-child { width: clamp(102px, 9.5vw, 168px) }
+.brand:hover { transform: translateY(-2px) }
+nav { position: absolute; left: 50%; transform: translateX(-50%); gap: clamp(24px, 3.2vw, 60px) }
+nav a { position: relative; display: grid; align-items: center; min-height: 44px; font-size: clamp(14px, 1.1vw, 19px); font-weight: 600; white-space: nowrap; text-shadow: 0 2px 6px #000b }
+nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--coral); transform: scaleX(0); transition: transform .18s }
+nav a[aria-current]::after { transform: scaleX(1) }
+nav a:hover, .icon-btn:hover:not(:disabled), #lang:hover, #lang[aria-expanded=true], footer a:hover { color: var(--cyan) }
+.utilities { gap: clamp(10px, 1.05vw, 24px) }
+.icon-btn, #lang { justify-content: center; min-height: 44px; min-width: 44px }
+.icon-btn svg { width: 23px; height: 23px; filter: drop-shadow(0 2px 1px #0004) }
+.audio svg { width: 25px }
+.audio[aria-pressed=true] { color: var(--cyan) }
+.divider { width: 1px; height: 22px; background: #d3ddff55 }
+.languages { position: relative }
+#lang { gap: 10px; font-size: clamp(14px, 1.1vw, 19px); font-weight: 700; padding-left: 6px }
+#lang svg { transform: rotate(90deg); height: 12px; width: 12px }
+#lang[aria-expanded=true] svg { transform: rotate(-90deg) }
+#lang-list { position: absolute; top: calc(100% + 6px); right: 0; padding: 5px; background: #0e1e43; border: 2px solid #6b81b9; box-shadow: 0 6px #05102e; min-width: 138px }
+#lang-list button { width: 100%; text-align: left; padding: 10px 15px; min-height: 44px; font-size: 15px }
+#lang-list button[aria-pressed=true] { color: var(--cyan) }
+#lang-list button:hover { background-color: #203963 }
+#menu-toggle { display: none }
+
+/* Title screen and atmospheric layers */
+.hero { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: max(650px, 100vh); min-height: max(650px, 100svh); background: #041031; touch-action: pan-y pinch-zoom }
+.landscapes,.landscape,.landscapes::after,#lights { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.landscapes { z-index: -1; overflow: hidden }
+.landscape { object-fit: cover; object-position: 70% 30%; opacity: 0; transition: opacity .52s ease-in-out }
+.landscape.current { opacity: 1 }
+.landscapes::after { content: ''; background: linear-gradient(0deg,#03091fd9 0%,transparent 14%,transparent 90%,#01081955 100%) }
+.hero:not([data-scene="0"]) .landscapes::after { background: linear-gradient(0deg,#03091fe6 0%,transparent 18%,transparent 81%,#010819ac 94%,#010819cb 100%),linear-gradient(90deg, #040b26a6, transparent 62%) }
+#lights { z-index: -1 }
+#lights i { position: absolute; display: block; background-color: var(--white); width: 3px; height: 3px; animation: shine 4s ease-in-out infinite alternate; animation-delay: var(--delay); opacity: .45 }
+#lights .glint { clip-path: polygon(42% 0,58% 0,58% 32%,68% 32%,68% 42%,100% 42%,100% 58%,68% 58%,68% 68%,58% 68%,58% 100%,42% 100%,42% 68%,32% 68%,32% 58%,0 58%,0 42%,32% 42%,32% 32%,42% 32%); width: 14px; height: 14px }
+#lights .firefly { animation: float 5s steps(18) infinite alternate; animation-delay: var(--delay); background: #ffe490; box-shadow: 0 0 7px 2px #ffae29a8 }
+.hero:not([data-scene="0"]) .firefly { display: none }
+@keyframes shine { 0%, 15% { opacity: .08 } 65% { opacity: 1 } 100% { opacity: .2 } }
+@keyframes float { 0% { opacity: .05; transform: translateY(8px) } 60% { opacity: 1 } 100% { opacity: .15; transform: translate(10px, -21px) } }
+.intro { padding-block: calc(var(--bar) + 35px) 110px; width: calc(100% - 2 * var(--inset)) }
+.scene { width: max-content; max-width: 100% }
+.scene.reveal { animation: reveal .32s ease-out }
+@keyframes reveal { from { opacity: .2; transform: translateY(10px) } }
+.title-art { height: min(14.1vw, 26vh, 328px); width: auto; max-width: 100% }
+.scene p { font-size: clamp(17px, 1.43vw, 28px); line-height: 1.62; max-width: min(40vw, 25.5em); font-weight: 500; margin: clamp(22px, 2vw, 42px) 0 clamp(28px, 2.45vw, 48px); text-shadow: 0 2px 5px #020822; text-wrap: balance; color: #eef4ff }
+.scene p span { display: block }
+.actions, .btn { display: flex; align-items: center }
+.actions { gap: clamp(16px, 1.4vw, 32px) }
+.btn { min-height: clamp(55px, 4.2vw, 80px); position: relative; justify-content: center; padding: 0 clamp(22px, 2vw, 42px); gap: clamp(12px, 1vw, 20px); font-weight: 750; font-size: clamp(16px, 1.2vw, 23px); line-height: 1.25; isolation: isolate }
+.btn::before, .btn::after { content: ''; position: absolute; z-index: -1; inset: 0; clip-path: var(--cut); transition: background-color .16s, inset .16s }
+.primary { color: var(--obsidian) }
+.primary::before { background: #a02b2d; bottom: -5px }
+.primary::after { background: var(--coral); box-shadow: inset 0 3px #ff9578 }
+.primary svg { width: 1.6em; height: 1.25em }
+.secondary::before { background: #e4ecff; box-shadow: inset 0 -3px #a4bbdf }
+.secondary::after { inset: 2px; background: #06112ef5; clip-path: polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px)) }
+.secondary svg { width: 1.15em; height: 1em }
+.btn:hover { transform: translateY(-3px) }
+.primary:hover::after { background: #ff8167 }
+.secondary:hover::before { background: var(--cyan) }
+.secondary:hover::after { background: #0e2345 }
+.primary:active::before { bottom: -1px }
+.hud { display: flex; align-items: center; justify-content: space-between; position: absolute; inset: auto 0 clamp(22px, 3.3vh, 60px) }
+.lives { display: flex; align-items: center; gap: clamp(6px, .55vw, 11px); min-height: 44px }
+.lives svg { width: clamp(21px, 1.72vw, 34px); height: auto; aspect-ratio: 13/12; transition: transform .18s }
+.lives:hover svg:nth-child(2) { transform: translateY(-4px) }
+.heart-pop { position: absolute; pointer-events: none; width: 28px; height: 26px; animation: cheer 1.35s steps(26) forwards }
+@keyframes cheer { 0% { opacity: 0; transform: scale(.3) } 15%,65% { opacity: 1 } 30% { transform: translateY(-16px) scale(1.05) } 100% { opacity: 0; transform: translate(4px,-54px) scale(.8) } }
+.down { position: absolute; left: calc(50% - 24px); width: 48px; height: 48px; display: grid; place-items: center }
+.down svg { width: 24px; height: 24px; animation: down 2.4s ease-in-out infinite; filter: drop-shadow(0 2px 2px #0009) }
+.down:hover { color: var(--cyan) }
+@keyframes down { 0%,40%,100% { transform: translateY(-2px) } 70% { transform: translateY(4px) } }
+.pager { display: flex; align-items: center; margin-right: -14px }
+.pager svg { width: 14px; height: 19px }
+.prev svg { transform: rotate(180deg) }
+.indicator { display: grid; place-items: center; min-height: 44px; width: clamp(29px, 2.15vw, 44px) }
+.indicator::before { content: ''; width: calc(100% - 8px); height: 6px; background: #aab9dc85; transition: background-color .18s }
+.indicator:hover::before { background-color: #f7fbff }
+.indicator[aria-pressed=true]::before { background-color: var(--cyan) }
+
+/* Below the fold */
+.heading, #game-title, #result { font: 400 clamp(26px, 2.55vw, 46px)/1.4 Arcade, monospace; letter-spacing: -.05em; text-shadow: 0 4px #24355a }
+.heading { margin: 0 0 1.2em; text-wrap: balance }
+.games, .studio-inner, #contact { padding-block: clamp(84px, 8vw, 152px) }
+.game-list, .studio-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(35px, 4vw, 88px) }
+.cover { display: block; position: relative; overflow: hidden; width: 100%; margin-bottom: 26px }
+.cover img:first-child { width: 100%; transition: transform .32s }
+.cover:hover img:first-child { transform: scale(1.04) }
+.cover-art { width: 32%; position: absolute; top: 50%; left: 6%; transform: translateY(-50%) }
+.cover, .studio-inner > img { clip-path: var(--cut) }
+.cover:focus-visible { outline-offset: -6px }
+h3 { font-size: clamp(23px, 2vw, 36px); letter-spacing: -.04em }
+article p,.studio-inner p,#contact p { color: var(--body); line-height: 1.75; font-size: clamp(16px, 1.15vw, 20px); margin-block: 10px 15px; font-weight: 400; max-width: 52ch }
+.text-btn { display: inline-flex; gap: 12px; min-height: 44px; align-items: center; color: var(--cyan); font-size: clamp(16px, 1.15vw, 20px); font-weight: 700 }
+.text-btn svg { width: 17px; height: 17px; transition: transform .16s }
+.text-btn:hover { color: var(--white) }
+.text-btn:hover svg { transform: translateX(4px) }
+#studio { background: #0a1836 }
+.studio-inner { align-items: center; gap: 6vw; grid-template-columns: 1.15fr 1fr }
+.studio-inner > img { width: 100% }
+.studio-inner .heading { margin-bottom: .7em }
+#contact { position: relative; text-align: center; isolation: isolate; overflow: hidden; background: #050d25 }
+#contact::before { content: ''; position: absolute; z-index: -1; background: linear-gradient(#050d25 1%,#050d25ad 60%,#050d25f2), url(assets/valley.webp) center 62% / cover; inset: 0; opacity: .46 }
+#contact .heading { margin-bottom: .6em }
+#contact p { margin: 0 auto 24px; text-wrap: balance }
+.contact-face { margin: 0 auto 32px }
+.email { display: inline-flex; align-items: center; gap: 8px; color: var(--cyan); font-weight: 650 }
+.email a { font-size: clamp(19px, 2vw, 32px); line-height: 2.25 }
+.email a:hover { text-decoration: underline; text-underline-offset: 6px }
+#copy-email svg { width: 19px; height: 19px }
+#copy-email:hover { color: white }
+#copy-status { position: absolute; inset-inline: 0; font-size: 14px }
+footer small { color: var(--body); font-size: inherit; font-weight: 400 }
+footer a { display: flex; align-items: center; gap: 12px; min-height: 44px }
+.credits svg { transform: rotate(-90deg) }
+
+/* Arcade */
+html:has(dialog[open]) { overflow: hidden }
+#arcade { width: min(920px, 94vw, (100dvh - 164px) * 16 / 9); max-height: 96dvh; padding: 0; border: 2px solid #465d89; background: var(--night); color: var(--white); overscroll-behavior: contain }
+#arcade::backdrop { background: #010720e8 }
+.game-bar { display: flex; align-items: center; gap: 6px; padding: 6px 10px 6px 22px }
+#game-title { font-size: clamp(13px, 1.6vw, 20px); margin-right: auto }
+#game-pause svg, #game-close svg { height: 18px; width: 18px }
+.screen { position: relative }
+canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; touch-action: none; cursor: pointer }
+canvas:focus-visible { outline-offset: -3px }
+.overlay { position: absolute; inset: 0; display: grid; justify-items: center; align-content: center; gap: clamp(12px, 2.4vh, 24px); background: #040c265c; text-shadow: 0 2px 2px var(--night) }
+#game-go { font-size: clamp(15px, 1.2vw, 20px); min-height: 50px }
+#game-go svg { height: 1em; width: 1em }
+#result { font-size: clamp(16px, 2.2vw, 28px); text-align: center }
+#record { font-size: 15px; font-weight: 650; color: #fff }
+#instructions { text-align: center; font-size: clamp(13px, 1.08vw, 16px); padding: 15px 20px; color: var(--body) }
+
+@media (min-aspect-ratio: 2/1) {
+  .hero { min-height: max(45vw, 100svh, 610px) }
+  .landscape { object-position: 70% 43% }
+}
+@media (max-aspect-ratio: 17/10) and (min-width: 761px) {
+  .title-art { height: min(13.45vw, 328px) }
+  .scene p { max-width: min(43vw, 25.5em) }
+}
+@media (max-aspect-ratio: 3/2) and (min-width: 761px) {
+  .landscape { width: 116%; max-width: none; left: -10.5%; object-fit: fill }
+}
+@media (max-width: 1020px) {
+  :root { --inset: 6vw; --edge: 4.5vw }
+  .btn { min-height: 51px; padding-inline: 20px; font-size: 15px; gap: 10px }
+  nav { gap: 23px; left: 52% }
+  .scene p { max-width: 45vw; font-size: clamp(15px,1.8vw,17px) }
+  .scene p span { display: inline }
+  .utilities { gap: 7px }
+  .studio-inner { grid-template-columns: 1fr 1fr; gap: 4vw }
+}
+@media (max-width: 760px), (max-aspect-ratio: 11/10) {
+  :root { --bar: 76px; --edge: 5vw; --inset: 6vw }
+  #menu-toggle { display: flex; margin-right: -9px }
+  #menu-toggle[aria-expanded=true] svg { width: 17px }
+  .brand { gap: 9px }
+  .brand img:first-child { width: 46px }
+  .brand img:last-child { width: 95px }
+  .utilities { gap: 4px }
+  .audio svg { width: 22px }
+  #lang { gap: 7px; padding: 0 5px }
+  .divider { display: none }
+  nav { display: none; top: 100%; inset-inline: 0; transform: none; background: #06112bf9; box-shadow: 0 4px 0 #112752; flex-direction: column; padding: 12px 0 22px; gap: 8px; align-items: stretch }
+  nav a { padding-inline: 24px; font-size: 16px }
+  nav a[aria-current] { color: var(--coral) }
+  nav a::after { content: none }
+  .open nav { display: flex }
+  .hero { min-height: 100svh; grid-template-columns: 100%; grid-template-rows: auto minmax(295px, 1fr); align-items: start; background: #051131 }
+  .landscapes { grid-area: 2 / 1; height: auto; top: -12px }
+  #lights i { opacity: .25; width: 2px; height: 2px }
+  #lights .glint { width: 10px; height: 10px }
+  #lights i:nth-child(5), #lights i:nth-child(6), #lights i:nth-child(7) { display: none }
+  .intro { padding: calc(var(--bar) + clamp(32px, 4.5svh, 75px)) 0 0 }
+  .scene { width: 100%; text-align: center }
+  .title-art { margin-inline: auto; height: min(26vw, 13svh, 155px) }
+  .scene p { font-size: clamp(15px, 3.78vw, 19px); max-width: min(98%, 25.5em); margin: clamp(18px, 2.6svh, 32px) auto clamp(23px, 3svh, 38px); line-height: 1.55 }
+  .scene p span { display: block }
+  .actions { justify-content: center; gap: 13px }
+  .btn { font-size: clamp(14px, 3.5vw, 17px); min-height: clamp(49px, 9.8vw, 61px); padding-inline: clamp(15px, 4vw, 26px); gap: 9px }
+  .landscape { inset: auto 0 0 auto; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 96% 32%; mask-image: linear-gradient(transparent,black 14%) }
+  .hero:not([data-scene="0"]) .landscape { object-position: 94% 50%; mask-image: linear-gradient(transparent,#0006 13%,black 32%) }
+  .hero .landscapes::after, .hero:not([data-scene="0"]) .landscapes::after { background: linear-gradient(0deg,#02081fed, transparent 14%) }
+  .hud { bottom: max(14px, env(safe-area-inset-bottom)) }
+  .lives { gap: 5px }
+  .lives svg { width: 19px }
+  .down svg { width: 20px }
+  .pager { margin-right: -12px }
+  .pager svg { width: 12px }
+  .indicator { width: 23px }
+  .indicator::before { width: 16px; height: 5px }
+  .game-list,.studio-inner { grid-template-columns: 1fr; gap: 40px }
+  .games,.studio-inner,#contact { padding-block: 64px }
+  .cover { margin-bottom: 16px }
+  .heading { font-size: clamp(21px, 5vw, 32px) }
+  article p,.studio-inner p,#contact p { max-width: 100%; font-size: 15px }
+  .game-bar { padding: 5px 4px 5px 13px; gap: 0 }
+  #arcade { width: 96vw; max-width: none }
+  #instructions { padding: 14px }
+  #game-go { min-height: 44px }
+  #record { font-size: 13px }
+}
+@media (max-width: 540px) {
+  .scene p { min-height: 3lh; align-content: center }
+}
+@media (max-width: 380px) {
+  .actions { gap: 11px }
+  .btn { padding-inline: 12px; gap: 7px; font-size: 13px }
+  .intro { padding-top: 100px }
+  .brand img:first-child { width: 41px }
+  .brand img:last-child { width: 84px }
+  .lives svg { width: 15px }
+  .down { left: calc(45% - 24px) }
+  .pager .icon-btn { min-width: 41px }
+  .heading { font-size: 19px }
+  #game-title { font-size: 12px }
+}
+@media (max-width: 355px) {
+  .secondary svg { display: none }
+  .scene p span { display: inline }
+}
+@media (max-height: 740px) and (orientation: portrait) {
+  :root { --bar: 64px }
+  .intro { padding-top: calc(var(--bar) + 3svh) }
+  .title-art { height: min(25vw, 12.5svh) }
+  .scene p { margin: 15px auto 19px; font-size: 14px }
+  .btn { min-height: 46px }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  :root { --bar: 60px; --inset: 5vw }
+  .hero { min-height: max(100svh, 365px); align-items: center; grid-template-rows: auto }
+  .landscapes { grid-area: auto; inset: 0 }
+  .hero .landscape, .hero:not([data-scene="0"]) .landscape { mask-image: none; object-position: 63% 40% }
+  .hero .landscapes::after,.hero:not([data-scene="0"]) .landscapes::after { background: linear-gradient(0deg,#03091fcb 0%, transparent 14%,transparent 82%,#03091fb3 100%),linear-gradient(90deg,#03091fb0,transparent 58%) }
+  .intro { padding: 66px 0 56px }
+  .scene { text-align: left; width: 48vw }
+  .title-art { height: min(14vw, 23svh); margin: 0 }
+  .scene p { margin: 10px 0 14px; font-size: clamp(12px,1.65vw,15px); line-height: 1.45; max-width: 100% }
+  .scene p span { display: inline }
+  .actions { justify-content: start; gap: 12px }
+  .btn { font-size: 13px; padding: 0 14px; min-height: 43px; gap: 8px }
+  .hud { bottom: 3px }
+  .lives svg { width: 18px }
+  .down svg { width: 17px }
+  .scrolled .bar { height: 60px }
+  nav { gap: 15px }
+  .open nav { max-height: calc(100dvh - 60px); overflow-y: auto }
+  #arcade { width: min(98vw, (100dvh - 94px) * 16 / 9); max-height: 99dvh }
+  .game-bar { padding: 0 2px 0 12px }
+  #instructions { font-size: 11px; padding: 4px; line-height: 1.3 }
+  .overlay { gap: 10px }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *,*::before,*::after { animation: none !important; transition: none !important }
+  #lights .firefly { opacity: .55 }
+}

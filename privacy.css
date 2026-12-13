@@ -1,0 +1,102 @@
+/* Cookie controls sit beside the games. No optional storage until opt-in. */
+.notice { display: flex; gap: 24px; align-items: center; padding: 26px 30px; background: #0c2043; clip-path: var(--cut); margin: clamp(-78px,-4vw,-28px) 0 clamp(42px,4vw,82px) }
+.notice > svg { width: 40px; height: 40px }
+.notice h2 { font-size: clamp(18px,1.35vw,22px); letter-spacing: -.03em }
+.notice p { font-size: 14px; max-width: 62ch; font-weight: 400; color: var(--body); margin-top: 4px }
+.notice-actions,.option-actions { display: flex; gap: 12px; align-items: center; flex-shrink: 0 }
+.notice-actions { margin-left: auto }
+.underlined { color: var(--cyan); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; margin-right: 6px; font-size: 14px; font-weight: 600 }
+.underlined:hover { color: var(--white) }
+.choice { min-height: 44px; min-width: 109px; padding: 10px 14px; font-size: 14px; font-weight: 650; color: white; border: 2px solid #809bcc }
+.choice:hover { border-color: var(--white); background: #1c3b6a }
+.choice.save { background: var(--coral); border-color: var(--coral); color: var(--night) }
+.choice.save:hover { border-color: #ff886d; background: #ff886d }
+.panel { background: #0a1836; color: var(--white); width: min(94vw,604px); max-width: 94vw; max-height: 88vh; max-height: 90dvh; padding: 0 clamp(20px,3vw,38px) 30px; border: 2px solid #526c98; overscroll-behavior: contain; scrollbar-color: #3e5a89 #0a1836 }
+.panel::backdrop { background: #010720cc }
+.panel-head { display: flex; gap: 12px; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1; background: #0a1836; padding: 21px 0 12px }
+.panel-head h2 { font-size: clamp(21px, 2.2vw, 29px); line-height: 1.25; letter-spacing: -.04em }
+.panel-head .icon-btn { margin-right: -10px }
+.panel-head svg { width: 17px; height: 17px }
+.panel p,.pref span span { color: var(--body); font-size: 15px; line-height: 1.7; font-weight: 400; overflow-wrap: anywhere }
+.panel p { margin-bottom: 16px }
+.panel h3 { margin: 22px 0 4px; font-size: 18px }
+.panel p a, .panel code { color: var(--cyan) }
+.panel p a:hover { text-decoration: underline }
+.panel p.draft { font-size: 14px; color: #ffb79f; margin-bottom: 0 }
+.pref { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #2a426b; padding-block: 16px }
+.pref p, .pref span span { display: block; margin: 3px 0 0; max-width: 36ch; font-size: 14px }
+.pref strong { font-weight: 650 }
+.pref small { color: var(--cyan); white-space: nowrap }
+label.pref { cursor: pointer }
+.pref input { flex: none; width: 46px; height: 26px; appearance: none; margin: 0; padding: 0; cursor: pointer; border: 2px solid #8197bd; color: #c2d5fc; background: var(--night) }
+.pref input:checked { border-color: var(--cyan); color: var(--night); background: var(--cyan) }
+.pref input::after { content: ''; display: block; width: 14px; height: 14px; margin: 4px; background: currentColor; transition: transform .18s ease-out }
+.pref input:checked::after { transform: translateX(20px) }
+.pref input:focus-visible { outline: 3px solid white; outline-offset: 5px }
+.option-actions { justify-content: flex-end; flex-wrap: wrap }
+#status { position: fixed; inset: auto auto max(26px, env(safe-area-inset-bottom)) 50%; z-index: 12; transform: translateX(-50%); clip-path: var(--cut); padding: 15px 20px; background: #b6f5f8; color: var(--night); font-size: 14px; font-weight: 600; width: max-content; max-width: 92%; text-align: center; pointer-events: none }
+
+/* Footer */
+#footer { background: #03091c; color: var(--body); font-size: clamp(14px, 1.02vw, 17px) }
+.footer-grid { display: grid; grid-template-columns: 1.25fr .8fr 1.2fr auto; gap: 4vw; padding: clamp(55px, 5vw, 90px) 0 clamp(40px, 4vw, 75px) }
+.footer-col { display: flex; flex-direction: column; align-items: start }
+.footer-col h2 { font-size: clamp(16px,1.21vw,20px); font-weight: 650; color: white; margin-bottom: 16px }
+.footer-col button, .footer-col a, .footer-studio a { display: flex; align-items: center; min-height: 41px; text-align: left; width: fit-content }
+.footer-col button:hover,.footer-col a:hover, .footer-studio a:hover { color: var(--cyan) }
+.footer-studio .brand { margin: 0 0 22px }
+.footer-studio p { line-height: 1.85 }
+.footer-studio .footer-email { color: var(--white) }
+.socials { display: flex; gap: 4px; margin: 0 0 -7px -10px }
+.socials a { width: 44px; height: 44px; justify-content: center; color: var(--white) }
+.socials svg { width: 23px; height: 23px }
+.socials a:hover { transform: translateY(-2px) }
+.sal { margin-top: 12px; background: white }
+.sal img { width: 250px; height: 50px }
+.sal:hover { outline: 2px solid var(--cyan); outline-offset: 4px }
+.credits { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #172342; padding: 20px 0; font-size: 14px }
+.credits a { color: var(--white) }
+.credits a:hover { color: var(--cyan) }
+
+@media (max-width: 1150px) {
+  .notice { gap: 18px; padding: 22px }
+  .notice p { font-size: 13px }
+  .notice-actions { gap: 8px }
+  .notice-actions .choice { padding-inline: 9px; min-width: 95px }
+  .footer-grid { gap: 2.4vw }
+}
+@media (max-width: 960px) {
+  .notice { display: grid; grid-template-columns: 40px 1fr; gap: 12px 20px }
+  .notice-actions { grid-column: 2; margin-left: 0 }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px }
+  .footer-col h2 { margin-bottom: 8px }
+  .footer-col button,.footer-col a,.footer-studio a { min-height: 44px }
+}
+@media (max-width: 670px) {
+  .notice { padding: 20px; grid-template-columns: 32px 1fr; align-items: start; gap: 12px }
+  .notice h2 { line-height: 1.35; margin-bottom: 8px }
+  .notice > svg { width: 32px; height: 32px }
+  .notice-actions { grid-column: 1/-1; justify-content: center; flex-wrap: wrap }
+  .notice-actions .choice { min-width: 92px }
+  .footer-grid { grid-template-columns: max-content 1fr; gap: 32px clamp(24px, 8vw, 45px); padding: 45px 0 }
+  .footer-studio,.consumer { grid-column: 1/-1 }
+  .footer-studio .brand { margin-bottom: 15px }
+  .credits { font-size: 12px; padding: 14px 0 }
+  .option-actions { display: grid; grid-template-columns: 1fr 1fr }
+  .option-actions .save { grid-column: 1/-1 }
+  .pref p,.pref span span { font-size: 13px }
+  .pref strong { font-size: 15px }
+  .panel-head { padding-top: 14px }
+}
+@media (max-width: 382px) {
+  .notice { padding: 16px 14px }
+  .notice-actions { gap: 7px }
+  .notice-actions button { font-size: 13px }
+  .notice-actions .choice { min-width: 84px }
+  .notice-actions .underlined { margin-right: 1px }
+  .footer-grid { gap: 24px 18px }
+  .footer-col h2 { font-size: 15px }
+  .footer-col button { font-size: 13px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pref input::after { transition: none }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "odd-tuple-games",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node preview.mjs",
+    "dev": "node preview.mjs"
+  }
+}
