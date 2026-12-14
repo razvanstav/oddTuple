@@ -4,6 +4,9 @@
   "private": true,
   "scripts": {
     "start": "node preview.mjs",
-    "dev": "node preview.mjs"
+    "dev": "node preview.mjs",
+    "lint": "node scripts/check.mjs --lint",
+    "test": "node scripts/check.mjs --test",
+    "check": "node scripts/check.mjs"
   }
 }

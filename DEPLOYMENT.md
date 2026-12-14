@@ -20,9 +20,40 @@ This document describes the production hosting setup for **https://oddtuple.com*
 Only the static website files are served in production:
 
 - **Deploy:** `index.html`, `style.css`, `privacy.css`, `main.js`, `privacy.js`, `assets/`, `games/`
-- **Do not deploy:** `.git/`, `.gitignore`, `README.md`, `DEPLOYMENT.md`, `package.json`, `preview.mjs`
+- **Do not deploy:** `.git/`, `.github/`, `.gitignore`, `scripts/`, `README.md`, `DEPLOYMENT.md`, `package.json`, `preview.mjs`
 
-## Redeploying Future Updates
+## Automated CI & Release Deploys (GitHub Actions)
+
+### Continuous Integration (`.github/workflows/ci.yml`)
+
+Runs automatically on every push to `main` and every pull request:
+- Zero-dependency check suite (`node scripts/check.mjs` / `npm run check`):
+  - JSON & JavaScript syntax checks (`node --check`) and lint rules
+  - CSS brace balance & local `url(...)` asset verification
+  - HTML document structure & local `src`/`href`/`poster` integrity
+  - WebVTT subtitle format validation
+  - Live `preview.mjs` smoke tests (MIME types, HTTP `206` video range streaming, and `404` checks on non-public files)
+
+### Automatic Production Deploy (`.github/workflows/deploy.yml`)
+
+Triggers automatically when a **GitHub Release is published** (or manually via **Actions → Deploy to Production → Run workflow**):
+1. Runs `node scripts/check.mjs` first so broken releases are never deployed.
+2. Syncs only the production static files to `/var/www/oddtuple` via `rsync --delete` over SSH (using a dedicated Ed25519 deploy key and pinned `VPS_HOST_KEY`).
+3. Optionally purges Cloudflare edge cache if Cloudflare secrets are configured.
+4. Verifies `https://oddtuple.com/` returns HTTP `200`.
+
+#### Required GitHub Repository Secrets (**Settings → Secrets and variables → Actions**)
+
+| Secret | Value |
+| :--- | :--- |
+| `VPS_HOST` | `51.89.167.41` |
+| `VPS_USER` | `ubuntu` |
+| `VPS_SSH_KEY` | Private key contents of `~/.ssh/oddtuple_gha_ed25519` |
+| `VPS_HOST_KEY` | `51.89.167.41 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFmEpjFwTQFoAOQMiQT/sZIxP5N1jjGz7XqEMbNz34fa` |
+| `CLOUDFLARE_ZONE_ID` *(optional)* | Zone ID from Cloudflare Dashboard → `oddtuple.com` → Overview |
+| `CLOUDFLARE_API_TOKEN` *(optional)* | Cloudflare API token with **Zone → Cache Purge → Purge** permission |
+
+## Manual Redeploy (Fallback)
 
 ### 1. Verify Locally & Push to Git
 
