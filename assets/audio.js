@@ -186,6 +186,10 @@
       case 'click': blip(81, 0, .044, .079, 76); break;
       case 'jump': blip(60, 0, .143, .105, 79, pulse); break;
       case 'pick': blip(81, 0, .064, .14); blip(88, .068, .117, .118); break;
+      case 'meow':
+        blip(71, 0, .09, .085, 80);
+        blip(80, .085, .26, .08, 69);
+        break;
       case 'point': blip(76, 0, .073, .119, 81); break;
       case 'start':
         [62, 69, 74, 78].forEach((p, i) => blip(p, i * .064, .13, .125, p, pulse));

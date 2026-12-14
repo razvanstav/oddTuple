@@ -9,6 +9,7 @@
   const languages = $('#lang-list');
   const hero = $('.hero');
   const arcade = $('#arcade');
+  const descriptionRO = $('meta[name="description"]').content;
   const canPlaySound = Boolean(window.AudioContext || window.webkitAudioContext);
   let lang = 'ro';
   let soundOn = false;
@@ -16,6 +17,7 @@
 
   // Keep the Romanian version as the page's native, readable fallback.
   const translations = [];
+  const galleries = [];
   for (const [part, attribute] of [['en', null], ['en-label', 'aria-label'], ['en-alt', 'alt']]) {
     for (const element of all('[data-' + part + ']')) {
       const ro = attribute ? element.getAttribute(attribute) : element.textContent;
@@ -43,10 +45,11 @@
     document.documentElement.lang = lang;
     document.title = t('Odd Tuple Games — Studio indie de jocuri', 'Odd Tuple Games — Indie game studio');
     $('meta[name="description"]').content = t(
-      'Odd Tuple Games e un studio indie din România. Joacă Ember Run și Orbit Shift chiar aici, în browser.',
-      'Odd Tuple Games is an indie studio from Romania. Play Ember Run and Orbit Shift in your browser.'
+      descriptionRO,
+      'Explore Dust to Watts from Romanian indie studio Odd Tuple Games. Watch the trailer and play two browser demos.'
     );
     for (const translate of translations) translate();
+    for (const gallery of galleries) gallery.updateCaption();
     for (const choice of all('[data-language]')) choice.setAttribute('aria-pressed', choice.dataset.language === lang);
     $('#lang span').textContent = lang.toUpperCase();
     $('#copy-status').textContent = '';
@@ -91,7 +94,7 @@
     const link = e.target.closest('button,a');
     if (!link) return;
     if (link.getAttribute('href') === '#acasa') setScene(0);
-    if (!link.matches('.audio, .lives, #game-go, [data-play]')) sound.effect('click');
+    if (!link.matches('.audio, .lives, .cat, #game-go, [data-play]')) sound.effect('click');
   });
   document.addEventListener('focusin', e => {
     if (!e.target.closest('.languages')) toggleLanguages(false);
@@ -135,17 +138,20 @@
   indicators.forEach((b, i) => b.addEventListener('click', () => setScene(i)));
   $('.prev').addEventListener('click', () => setScene(scene - 1));
   $('.next').addEventListener('click', () => setScene(scene + 1));
-  let touch = null;
-  hero.addEventListener('touchstart', event => {
-    touch = event.touches.length === 1 ? event.touches[0] : null;
-  }, {passive:true});
-  hero.addEventListener('touchend', event => {
-    if (!touch) return;
-    const x = event.changedTouches[0].clientX - touch.clientX;
-    const y = event.changedTouches[0].clientY - touch.clientY;
-    if (Math.abs(x) > 55 && Math.abs(x) > Math.abs(y) * 1.6) setScene(scene + (x < 0 ? 1 : -1));
-    touch = null;
-  }, {passive:true});
+  function onSwipe(element, move) {
+    let touch;
+    element.addEventListener('touchstart', event => {
+      touch = event.touches.length === 1 ? event.touches[0] : null;
+    }, {passive:true});
+    element.addEventListener('touchend', event => {
+      if (!touch) return;
+      const x = event.changedTouches[0].clientX - touch.clientX;
+      const y = event.changedTouches[0].clientY - touch.clientY;
+      if (Math.abs(x) > 55 && Math.abs(x) > Math.abs(y) * 1.6) move(x < 0 ? 1 : -1);
+      touch = null;
+    }, {passive:true});
+  }
+  onSwipe(hero, offset => setScene(scene + offset));
 
   // Tiny stars in quiet areas, warm fireflies near the shore.
   const lights = $('#lights');
@@ -184,6 +190,20 @@
     setTimeout(() => heart.remove(), 1400);
   });
 
+  const cat = $('.cat');
+  const reply = $('.cat-reply');
+  let napTimer;
+  cat.addEventListener('click', () => {
+    clearTimeout(napTimer);
+    if (!cat.classList.contains('happy')) sound.effect('meow');
+    cat.classList.add('happy');
+    reply.textContent = t('Miau! Pisica îți trimite o inimă.', 'Meow! The cat sends you a heart.');
+    napTimer = setTimeout(() => {
+      cat.classList.remove('happy');
+      reply.textContent = '';
+    }, 2100);
+  });
+
   let reportTimer;
   $('#copy-email').addEventListener('click', async () => {
     const address = $('.email a');
@@ -201,6 +221,125 @@
       status.textContent = t('Adresa e selectată. Alege Copiază.', 'Address selected. Choose Copy.');
     }
     reportTimer = setTimeout(() => status.textContent = '', 3500);
+  });
+
+  const viewer = $('#viewer');
+  const gallery = $('#gallery');
+  const trailer = $('#trailer');
+  const fallback = $('#video-fallback');
+  let activeGallery;
+
+  function displayPhoto(image, shot) {
+    // Keep the new caption paired with its thumbnail while the full image decodes.
+    const frame = image.parentElement;
+    frame.style.backgroundImage = 'url("' + shot.querySelector('img').src + '")';
+    image.classList.add('loading');
+    image.onload = () => {
+      image.classList.remove('loading');
+      frame.style.backgroundImage = '';
+    };
+    image.src = shot.dataset.full;
+  }
+
+  function openViewer(project, video) {
+    $('#viewer-title').textContent = project.querySelector('h3').textContent + (video ? ' · Trailer' : '');
+    gallery.hidden = video;
+    trailer.hidden = !video;
+    viewer.showModal();
+  }
+  function setupGallery(project) {
+    const section = project.querySelector('.project-gallery');
+    const strip = section.querySelector('.filmstrip');
+    const shots = Array.from(strip.querySelectorAll('button'));
+    const preview = section.querySelector('.enlarge');
+    const image = preview.querySelector('img');
+    const count = section.querySelector('.frame-count');
+    const caption = section.querySelector('.frame-caption');
+    let index = 0;
+
+    function updateCaption() {
+      count.textContent = String(index + 1).padStart(2, '0') + '/' + String(shots.length).padStart(2, '0');
+      caption.textContent = shots[index].querySelector('img').alt;
+    }
+    function updateViewer() {
+      displayPhoto($('#gallery img'), shots[index]);
+      $('#gallery figcaption span').textContent = count.textContent + ' · ' + caption.textContent;
+    }
+    function select(next) {
+      shots[index].removeAttribute('aria-current');
+      index = (next + shots.length) % shots.length;
+      const selected = shots[index];
+      selected.setAttribute('aria-current', 'true');
+      displayPhoto(image, selected);
+      updateCaption();
+      if (viewer.open && !gallery.hidden) updateViewer();
+      // Move only the thumbnails, keeping the page and the open viewer in place.
+      const offset = selected.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+      if (offset < -1) strip.scrollLeft += offset;
+      if (offset + selected.offsetWidth > strip.clientWidth + 1) strip.scrollLeft += offset + selected.offsetWidth - strip.clientWidth;
+    }
+    function step(direction) { select(index + direction); }
+    const controls = {step, updateCaption};
+    galleries.push(controls);
+    updateCaption();
+    shots.forEach((shot, i) => shot.addEventListener('click', () => select(i)));
+    section.querySelector('.frame-prev').addEventListener('click', () => step(-1));
+    section.querySelector('.frame-next').addEventListener('click', () => step(1));
+    onSwipe(preview, step);
+    section.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      event.stopPropagation();
+      step(event.key === 'ArrowLeft' ? -1 : 1);
+      if (strip.contains(event.target)) shots[index].focus({preventScroll:true});
+    });
+    preview.addEventListener('click', () => {
+      activeGallery = controls;
+      updateViewer();
+      openViewer(project, false);
+    });
+  }
+  for (const project of all('.project')) {
+    setupGallery(project);
+    const watch = project.querySelector('[data-trailer]');
+    watch?.addEventListener('click', () => {
+      const source = 'assets/' + watch.dataset.trailer + '-' + lang;
+      const captions = document.createElement('track');
+      captions.kind = 'subtitles';
+      captions.srclang = lang;
+      captions.label = t('Română', 'English');
+      captions.src = source + '.vtt';
+      captions.default = true;
+      trailer.replaceChildren(captions);
+      trailer.src = source + '.mp4';
+      captions.track.mode = 'showing';
+      $('#video-fallback a').href = trailer.src;
+      if (soundOn) sound.setEnabled(false);
+      openViewer(project, true);
+      // Native controls stay available if the browser requires a second tap.
+      trailer.play().catch(() => {});
+    });
+  }
+  $('#image-prev').addEventListener('click', () => activeGallery.step(-1));
+  $('#image-next').addEventListener('click', () => activeGallery.step(1));
+  onSwipe($('#gallery img'), offset => activeGallery.step(offset));
+  viewer.addEventListener('keydown', event => {
+    if (gallery.hidden) return;
+    if (event.key === 'ArrowLeft') activeGallery.step(-1);
+    if (event.key === 'ArrowRight') activeGallery.step(1);
+  });
+  trailer.addEventListener('error', () => {
+    if (trailer.hasAttribute('src')) fallback.hidden = false;
+  });
+  $('#viewer-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('close', () => {
+    if (trailer.hidden) return;
+    trailer.pause();
+    trailer.removeAttribute('src');
+    trailer.replaceChildren();
+    trailer.load();
+    fallback.hidden = true;
+    if (soundOn) sound.setEnabled(true);
   });
 
   const canvas = $('#game');
@@ -237,7 +376,7 @@
     const best = prefs.best(id);
     $('#result').textContent = paused ? t('Pauză', 'Paused') : ended ? t('Scor ', 'Score ') + score : '';
     $('#record').textContent = best > 0 ? t('Record ', 'Best ') + best : '';
-    $('#game-go span').textContent = paused ? t('Continuă','Resume') : ended ? t('Mai joacă o tură','Play again') : t('Începe jocul', 'Start game');
+    $('#game-go span').textContent = paused ? t('Continuă','Resume') : ended ? t('Mai joacă o tură','Play again') : t('Începe demo-ul', 'Start demo');
     if (arcade.open) go.focus({preventScroll:true});
   }
   function createGame() {
@@ -252,7 +391,7 @@
   }
   for (const launch of all('[data-play]')) launch.addEventListener('click', () => {
     id = launch.dataset.play;
-    $('#game-title').textContent = games[id].title;
+    $('#game-title span').textContent = games[id].title;
     $('#instructions').textContent = games[id][lang];
     createGame();
     showState('ready');

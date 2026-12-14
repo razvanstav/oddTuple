@@ -10,12 +10,20 @@ Indie game studio.
 
 Run `npm start` with Node.js to preview the site at [127.0.0.1:4173](http://127.0.0.1:4173/). No install or build step is needed. Opening `index.html` directly also works for an offline preview.
 
-The site includes Romanian and English copy, original pixel art, opt-in Web Audio and two browser games. Use Space, the up arrow or a tap to jump in Ember Run or change lanes in Orbit Shift. Press P to pause or resume.
+The [Projects section](http://127.0.0.1:4173/#proiecte) features Dust to Watts. Use the thumbnails, arrow keys or a swipe to change pictures. Select the large picture to expand it. The trailer loads on demand in the selected language, with matching subtitles. Use the local server for video seeking and subtitles.
+
+To add another project, duplicate the `.project` article in `index.html`. Give the article and heading unique IDs, update `aria-labelledby` and edit the Romanian text and English `data-en` attributes.
+
+- Set the main image in `.enlarge` to match the first thumbnail. Each `.filmstrip` button links to a large image with `data-full`. Its child image supplies a small preview and bilingual captions via `alt` and `data-en-alt`.
+- The optional trailer button uses `data-trailer` as a filename prefix for matching `-ro.mp4`, `-en.mp4`, `-ro.vtt` and `-en.vtt` files in `assets/`.
+
+The [browser demos](http://127.0.0.1:4173/#jocuri) are small, standalone examples for the website. Use Space, the up arrow or a tap to jump in Ember Run or switch orbits in Orbit Shift. Press P to pause or resume.
 
 ### Publishing checklist
 
 - Replace the example company registration, registered office and studio story in `index.html` and `privacy.js`. Confirm the privacy notice, providers, retention periods and terms before publishing.
 - Serve `index.html`, `style.css`, `privacy.css`, `main.js`, `privacy.js`, `assets/` and `games/` together over HTTPS. Set an absolute `og:image` URL for the final domain.
+- Serve MP4 video with byte-range support and WebVTT subtitles as `text/vtt`. Both trailer cuts are 720p web exports of the studio's 90-second trailers, “La șase” and “At Six”.
 - Verify the [ANPC consumer link](https://www.anpc.ro/), [SAL artwork](https://www.anpc.ro/sal) and [SAL destination](https://reclamatiisal.anpc.ro/). The footer uses ANPC’s own online pictogram at 250 × 50 CSS pixels.
 - Check the consent choices in a clean browser. The first-party cookie `ot_consent` remembers the choice for 180 days. Language and high scores are stored locally only with permission. In a file preview, the choice itself uses local storage. All fonts, games and images are served locally.
 

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060f2c">
-  <meta name="description" content="Odd Tuple Games e un studio indie din România. Joacă Ember Run și Orbit Shift chiar aici, în browser.">
+  <meta name="description" content="Descoperă Dust to Watts, un proiect al studioului indie românesc Odd Tuple Games. Vezi trailerul și încearcă două demo-uri în browser.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Odd Tuple Games">
-  <meta property="og:description" content="Un studio indie din România. Joacă Ember Run și Orbit Shift în browser.">
+  <meta property="og:description" content="Descoperă Dust to Watts, un proiect al studioului indie românesc Odd Tuple Games. Vezi trailerul și încearcă două demo-uri în browser.">
   <meta property="og:locale" content="ro_RO">
   <meta property="og:image" content="assets/valley.webp">
   <meta property="og:image:alt" content="Astronautul cu fular roșu privind planeta de pe malul lacului.">
@@ -46,6 +46,9 @@
     <symbol id="next" viewBox="0 0 8 12"><path d="M0 0h3v2h2v2h2v4H5v2H3v2H0V9h2V7h2V5H2V3H0Z"/></symbol>
     <symbol id="arrow" viewBox="0 0 16 12"><path d="M8 0h2v2h2v2h2v1h2v2h-2v1h-2v2h-2v2H8v-2h1V8h2V7H0V5h11V4H9V2H8Z"/></symbol>
     <symbol id="play" viewBox="0 0 12 14"><path d="M0 0h2v1h2v1h2v2h2v1h2v1h2v2h-2v1H8v1H6v2H4v1H2v1H0Z"/></symbol>
+    <symbol id="expand" viewBox="0 0 16 16"><path d="M0 0h6v2H2v4H0zm10 0h6v6h-2V2h-4zM0 10h2v4h4v2H0zm14 0h2v6h-6v-2h4z"/></symbol>
+    <symbol id="computer" viewBox="0 0 18 16"><path fill-rule="evenodd" d="M0 0h18v12h-8v2h4v2H4v-2h4v-2H0zM2 2v8h14V2z"/></symbol>
+    <symbol id="player" viewBox="0 0 14 16"><path d="M5 0h4v1h2v5H9v2H5V6H3V1h2zM3 9h8v1h2v2h1v4H0v-4h1v-2h2z"/></symbol>
     <symbol id="close" viewBox="0 0 12 12"><path d="M0 0h2v2H0zm2 2h2v2H2zm2 2h4v4H4zm4 4h2v2H8zm2 2h2v2h-2zm0-10h2v2h-2zM8 2h2v2H8zM2 8h2v2H2zm-2 2h2v2H0z"/></symbol>
     <symbol id="menu" viewBox="0 0 16 12"><path d="M0 0h16v2H0zm0 5h16v2H0zm0 5h16v2H0z"/></symbol>
     <symbol id="copy" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M0 0h11v3H9V2H2v7h1v2H0zm5 5h11v11H5zm2 2v7h7V7z"/></symbol>
@@ -64,7 +67,7 @@
     </symbol>
   </svg>
 
-  <a class="skip" href="#jocuri" data-en="Skip to games">Sari la jocuri</a>
+  <a class="skip" href="#proiecte" data-en="Skip to projects">Sari la proiecte</a>
   <header id="header">
     <div class="outer bar">
       <a class="brand" href="#acasa" aria-label="Odd Tuple Games">
@@ -73,7 +76,8 @@
       </a>
       <nav id="nav" aria-label="Navigare principală" data-en-label="Main navigation">
         <a href="#acasa" aria-current="location" data-en="Home">Acasă</a>
-        <a href="#jocuri" data-en="Games">Jocuri</a>
+        <a href="#proiecte" data-en="Projects">Proiecte</a>
+        <a href="#jocuri" data-en="Demos">Demo-uri</a>
         <a href="#studio" data-en="About us">Despre noi</a>
         <a href="#contact" data-en="Contact">Contact</a>
       </nav>
@@ -102,27 +106,50 @@
       <div id="lights" aria-hidden="true"></div>
       <div class="wrap intro" aria-live="polite">
         <div class="scene">
-          <h1><picture><source media="(max-width: 760px) and (min-height: 561px), (max-aspect-ratio: 11/10)" srcset="assets/title-center.svg"><img class="title-art" width="845" height="265" src="assets/title.svg" alt="Odd Tuple Games"></picture></h1>
+          <h1>
+            <picture><source media="(max-width: 760px) and (min-height: 561px), (max-aspect-ratio: 11/10)" srcset="assets/title-center.svg"><img class="title-art" width="845" height="265" src="assets/title.svg" alt="Odd Tuple Games"></picture>
+            <svg class="title-rocket" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+              <g class="exhaust">
+                <path fill="#ff5a36" d="M7 19h6v6h-2v2H8v1H5v2H2v-3h1v-3h2v-3h2zM0 24h2v1H0zm9 5h2v1H9z"/>
+                <path fill="#ffbb4a" d="M8 19h5v5h-3v2H7v1H5v-2h1v-3h2z"/>
+                <path fill="#fff5c3" d="M9 19h4v4H9v1H8v-3h1z"/>
+              </g>
+              <path fill="#09173a" d="M25 0h7v7h-1v5h-2v4h-2v3h-2v5h-2v3h-3v2h-4v1h-2v-4h1v-2h-5v-2H8v-2H6v-3H2v-2h1v-3h2V9h3V7h5V5h3V3h4V1h5z"/>
+              <path fill="#b62940" d="M3 16v-3h3v-3h3V8h7v6H8v1H6v1zm13 13v-3h1v-5l7-6v8h-2v3h-3v2z"/>
+              <path fill="#ff5a36" d="M4 14v-2h2v-2h3V8h6v4H8v1H6v1zm13 13v-3h1v-5h4v4h-2v2h-1v2z"/>
+              <path fill="#52638a" d="M8 15h5v3h4v6h-5v-2h-2v-2H8z"/>
+              <path fill="#9abbde" d="M9 14h2v2h2v2h2v2h2v2h-3v-2h-2v-2h-2v-2H9z"/>
+              <path fill="#859ec7" d="M9 13l1-2h2V9h2V7h2V5h4V3h6V2h4v5h-1v5h-2v3h-2v2h-2v2h-2v2h-3v2h-1v-2h-2v-2h-2v-2h-2v-2H9z"/>
+              <path fill="#f4f6fa" d="M9 13v-2h2V9h2V7h3V5h3V4h4V3h4v7h-1v3h-2v2h-2v2h-3v2h-4v-2h-2v-2h-2v-2z"/>
+              <path fill="#ff5a36" d="M20 3h4V2h6v6h-1v4h-2v-2h-2V8h-2V6h-2V5h-1zM9 18h2v-2h2v-2h3v3h-2v2h-2v2H9z"/>
+              <path fill="#b62940" d="M29 5h1v4h-1v3h-2v-2h-2V9h2V7h2zM9 20h3v-2h2v-2h2v2h-2v2h-2v2H9z"/>
+              <path fill="#ffb28e" d="M23 3h4v1h-4z"/>
+              <path fill="#0c2450" d="M18 7h5v2h2v5h-2v2h-5v-2h-2V9h2z"/>
+              <path fill="#107faa" d="M19 9h3v1h1v3h-1v1h-3v-1h-1v-3h1z"/>
+              <path fill="#00e5ff" d="M19 9h3v2h-1v1h-1v1h-2v-3h1z"/>
+              <path fill="#fff" d="M19 9h2v2h-2z"/>
+            </svg>
+          </h1>
           <p><span data-en="We’re an indie game studio from Romania.">Suntem un studio indie din România.</span> <span data-en="We make games for the “one more round” crowd.">Facem jocuri pentru cei care spun „încă o tură”.</span></p>
           <div class="actions">
-            <a class="btn primary" href="#jocuri"><svg aria-hidden="true"><use href="#pad"/></svg><span data-en="Our games">Vezi jocurile</span></a>
-            <a class="btn secondary" href="#studio"><span data-en="About us">Despre noi</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="btn primary" href="#proiecte"><svg aria-hidden="true"><use href="#pad"/></svg><span data-en="Our projects">Vezi proiectele</span></a>
+            <a class="btn secondary" href="#jocuri"><span data-en="Demos">Demo-uri</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
         <div class="scene" hidden>
           <h2><picture><source media="(max-width: 760px) and (min-height: 561px), (max-aspect-ratio: 11/10)" srcset="assets/title-ember-center.svg"><img class="title-art" width="505" height="265" src="assets/title-ember.svg" alt="Ember Run"></picture></h2>
           <p data-en="Run through the twilight forest. Jump over crystals and collect every ember.">Aleargă prin pădure la apus. Sari peste cristale și adună toate scânteile.</p>
           <div class="actions">
-            <button class="btn primary" data-play="ember"><svg aria-hidden="true"><use href="#pad"/></svg><span data-en="Play now">Joacă acum</span></button>
-            <a class="btn secondary" href="#jocuri"><span data-en="All games">Toate jocurile</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <button class="btn primary" data-play="ember"><svg aria-hidden="true"><use href="#pad"/></svg><span data-en="Play demo">Joacă demo</span></button>
+            <a class="btn secondary" href="#proiecte"><span data-en="Projects">Proiecte</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
         <div class="scene" hidden>
           <h2><img class="title-art" width="490" height="265" src="assets/title-orbit.svg" alt="Orbit Shift"></h2>
           <p data-en="Two orbits, three lives, a sky full of stars. Switch orbits to dodge the asteroids.">Două orbite, trei vieți și un cer plin de stele. Schimbă orbita ca să eviți asteroizii.</p>
           <div class="actions">
-            <button class="btn primary" data-play="orbit"><svg aria-hidden="true"><use href="#pad"/></svg><span data-en="Play now">Joacă acum</span></button>
-            <a class="btn secondary" href="#jocuri"><span data-en="All games">Toate jocurile</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <button class="btn primary" data-play="orbit"><svg aria-hidden="true"><use href="#pad"/></svg><span data-en="Play demo">Joacă demo</span></button>
+            <a class="btn secondary" href="#proiecte"><span data-en="Projects">Proiecte</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
       </div>
@@ -130,7 +157,7 @@
         <button class="lives" aria-label="Trimite o inimă astronautului" data-en-label="Send the astronaut a heart">
           <svg aria-hidden="true"><use href="#heart"/></svg><svg aria-hidden="true"><use href="#heart"/></svg><svg aria-hidden="true"><use href="#heart"/></svg>
         </button>
-        <a class="down" href="#jocuri" aria-label="Descoperă jocurile" data-en-label="Discover our games">
+        <a class="down" href="#proiecte" aria-label="Descoperă proiectele" data-en-label="Discover our projects">
           <svg viewBox="0 0 16 15" aria-hidden="true"><path d="M0 0h4v2h2v2h4V2h2V0h4v3h-2v2h-2v2H4V5H2V3H0Zm0 8h4v2h2v2h4v-2h2V8h4v3h-2v2h-2v2H4v-2H2v-2H0Z"/></svg>
         </a>
         <div class="pager" role="group" aria-label="Scene" data-en-label="Scenes">
@@ -143,7 +170,57 @@
       </div>
     </section>
 
-    <section class="wrap games" id="jocuri">
+    <section id="proiecte" aria-labelledby="projects-heading">
+      <div class="wrap projects">
+        <h2 class="heading" id="projects-heading" data-en="Projects">Proiecte</h2>
+        <article class="project" id="dust-to-watts" aria-labelledby="dust-title">
+          <div class="project-gallery" role="group" aria-label="Galerie Dust to Watts" data-en-label="Dust to Watts gallery">
+            <div class="project-frame">
+              <button class="enlarge" aria-haspopup="dialog" aria-label="Mărește imaginea" data-en-label="Enlarge image">
+                <img src="assets/dust-skywash.webp" width="2240" height="1260" loading="lazy" alt="">
+                <svg aria-hidden="true"><use href="#expand"/></svg>
+              </button>
+              <div class="frame-controls">
+                <div class="frame-title" aria-live="polite" aria-atomic="true">
+                  <span class="frame-count"></span><span class="frame-caption"></span>
+                </div>
+                <button class="icon-btn frame-prev" aria-label="Imaginea anterioară" data-en-label="Previous image"><svg aria-hidden="true"><use href="#next"/></svg></button>
+                <button class="icon-btn frame-next" aria-label="Imaginea următoare" data-en-label="Next image"><svg aria-hidden="true"><use href="#next"/></svg></button>
+              </div>
+            </div>
+            <div class="filmstrip">
+              <button data-full="assets/dust-skywash.webp" aria-current="true"><img src="assets/dust-skywash-sm.webp" width="320" height="180" loading="lazy" alt="Skywash la răsărit" data-en-alt="Skywash at sunrise"></button>
+              <button data-full="assets/dust-solstice.webp"><img src="assets/dust-solstice-sm.webp" width="320" height="180" loading="lazy" alt="Solstice în garaj" data-en-alt="Solstice in the garage"></button>
+              <button data-full="assets/dust-industrial.webp"><img src="assets/dust-industrial-sm.webp" width="320" height="180" loading="lazy" alt="Drona industrială la lucru" data-en-alt="Industrial drone at work"></button>
+              <button data-full="assets/dust-strada.webp"><img src="assets/dust-strada-sm.webp" width="320" height="180" loading="lazy" alt="Strada pe drumul de țară" data-en-alt="Strada on a country road"></button>
+              <button data-full="assets/dust-apex.webp"><img src="assets/dust-apex-sm.webp" width="320" height="180" loading="lazy" alt="Apex la atelier" data-en-alt="Apex at the workshop"></button>
+              <button data-full="assets/dust-swarm.webp"><img src="assets/dust-swarm-sm.webp" width="320" height="180" loading="lazy" alt="Dronele Roi în acțiune" data-en-alt="Swarm drones in action"></button>
+              <button data-full="assets/dust-cockpit.webp"><img src="assets/dust-cockpit-sm.webp" width="320" height="180" loading="lazy" alt="La volanul lui Solstice" data-en-alt="Behind the wheel of Solstice"></button>
+              <button data-full="assets/dust-showroom.webp"><img src="assets/dust-showroom-sm.webp" width="320" height="180" loading="lazy" alt="Colecția din garaj" data-en-alt="The garage collection"></button>
+              <button data-full="assets/dust-arrival.webp"><img src="assets/dust-arrival-sm.webp" width="320" height="180" loading="lazy" alt="Skywash și Apex" data-en-alt="Skywash and Apex"></button>
+              <button data-full="assets/dust-night.webp"><img src="assets/dust-night-sm.webp" width="320" height="180" loading="lazy" alt="Strada sub clar de lună" data-en-alt="Strada by moonlight"></button>
+            </div>
+          </div>
+          <div class="project-copy">
+            <span class="project-status" data-en="In development">În dezvoltare</span>
+            <h3 id="dust-title">Dust to Watts</h3>
+            <ul class="project-meta">
+              <li><svg aria-hidden="true"><use href="#computer"/></svg>PC</li>
+              <li><svg aria-hidden="true"><use href="#pad"/></svg><span data-en="Simulation">Simulare</span></li>
+              <li><svg aria-hidden="true"><use href="#player"/></svg><span data-en="Single-player">Un jucător</span></li>
+            </ul>
+            <p data-en="In 30 days, a cloud of cosmic dust will block out the sun. You have 47 countries to prepare for 730 nights in the dark.">Peste 30 de zile, un nor de praf cosmic va ascunde Soarele. Ai de pregătit 47 de țări pentru 730 de nopți în întuneric.</p>
+            <p data-en="Drive between sectors, send out your drones and pilot Skywash over the solar panels. How much power do you sell and how much do you save for the shelters?">Conduci din sector în sector, trimiți dronele la lucru și pilotezi Skywash deasupra panourilor. Câtă energie vinzi și câtă păstrezi pentru adăposturi?</p>
+            <button class="btn primary" data-trailer="dust-trailer" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#play"/></svg>
+              <span data-en="Watch trailer">Vezi trailerul</span><span class="duration">1:30</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap games" id="jocuri" aria-labelledby="demos-heading">
       <aside class="notice" id="cookie-notice" hidden aria-labelledby="cookie-question">
         <svg aria-hidden="true"><use href="#cookie"/></svg>
         <div>
@@ -156,30 +233,48 @@
           <button type="button" class="choice" data-accept data-en="Accept all">Accept tot</button>
         </div>
       </aside>
-      <h2 class="heading" data-en="Our games">Jocurile noastre</h2>
+      <h2 class="heading" id="demos-heading" data-en="Browser demos">Demo-uri</h2>
+      <p class="demo-intro" data-en="Ember Run and Orbit Shift are demos made just for this site. You can play both in your browser with a single button.">Ember Run și Orbit Shift sunt doar demo-uri, create pentru acest site. Le poți juca direct în browser, cu un singur buton.</p>
       <div class="game-list">
         <article>
-          <button class="cover" data-play="ember" aria-label="Joacă Ember Run" data-en-label="Play Ember Run"><img src="assets/ember.webp" alt="" loading="lazy" width="1672" height="941"><img class="cover-art" src="assets/title-ember.svg" loading="lazy" alt=""></button>
-          <h3>Ember Run</h3>
+          <h3>
+            <button class="cover" data-play="ember" aria-haspopup="dialog">
+              <span class="poster"><img src="assets/ember.webp" alt="" loading="lazy" width="1672" height="941"><img class="cover-art" src="assets/title-ember.svg" loading="lazy" alt=""></span>
+              <span class="game-caption">Ember Run <span class="play-label"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Play demo">Joacă demo</span></span></span>
+            </button>
+          </h3>
           <p data-en="Time your jumps between the glowing crystals. Collect embers to beat your best run.">Prinde momentul potrivit pentru un salt printre cristale. Adună scântei și bate-ți recordul.</p>
-          <button class="text-btn" data-play="ember"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Play Ember Run">Joacă Ember Run</span></button>
         </article>
         <article>
-          <button class="cover" data-play="orbit" aria-label="Joacă Orbit Shift" data-en-label="Play Orbit Shift"><img src="assets/orbit.webp" alt="" loading="lazy" width="1672" height="941"><img class="cover-art" src="assets/title-orbit.svg" loading="lazy" alt=""></button>
-          <h3>Orbit Shift</h3>
+          <h3>
+            <button class="cover" data-play="orbit" aria-haspopup="dialog">
+              <span class="poster"><img src="assets/orbit.webp" alt="" loading="lazy" width="1672" height="941"><img class="cover-art" src="assets/title-orbit.svg" loading="lazy" alt=""></span>
+              <span class="game-caption">Orbit Shift <span class="play-label"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Play demo">Joacă demo</span></span></span>
+            </button>
+          </h3>
           <p data-en="Switch orbits to collect stars and dodge asteroids. How many laps can you fly on three lives?">Schimbă orbita, adună stele și ocolește asteroizii. Câte ture poți face cu trei vieți?</p>
-          <button class="text-btn" data-play="orbit"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Play Orbit Shift">Joacă Orbit Shift</span></button>
         </article>
       </div>
     </section>
 
     <section id="studio">
       <div class="wrap studio-inner">
-        <img src="assets/studio.webp" alt="Astronautul cu fular roșu lucrează la jocuri în cabana de pe malul lacului" data-en-alt="The astronaut in the red scarf working on games inside the lakeside cabin" width="1536" height="1024" loading="lazy">
+        <div class="studio-art">
+          <img src="assets/studio.webp" alt="Astronautul cu fular roșu lucrează la jocuri în cabana de pe malul lacului" data-en-alt="The astronaut in the red scarf working on games inside the lakeside cabin" width="1536" height="1024" loading="lazy">
+          <button type="button" class="cat" aria-label="Mângâie pisica" data-en-label="Pet the cat">
+            <span class="sleep" aria-hidden="true"><span></span><span></span><span></span></span>
+            <svg class="cat-heart" viewBox="0 0 25 25" aria-hidden="true">
+              <path fill="#060f2c" d="M4 0h17v2h2v2h2v13h-2v2h-2v2h-9v2H9v2H5v-4H4v-2H2v-2H0V4h2V2h2z"/>
+              <path fill="#f4f6fa" d="M4 2h17v2h2v13h-2v2H11v2H9v2H7v-4H4v-2H2V4h2z"/>
+              <use href="#heart" x="6" y="5" width="13" height="12"/>
+            </svg>
+          </button>
+          <span class="cat-reply" role="status"></span>
+        </div>
         <div>
           <h2 class="heading" data-en="About us">Despre noi</h2>
           <p data-en="We’re Odd Tuple Games, a small indie studio from Romania. We share a love of old consoles and a habit of passing the controller around until someone beats the high score.">Suntem Odd Tuple Games, un mic studio independent din România. Am crescut cu jocuri pe consolă și cu un singur controller pe care ni-l tot pasam, până bătea cineva recordul.</p>
-          <p data-en="Every game starts with the same question. How much can we do with one button? So far, we’ve made an astronaut leap across a ravine and a rocket change orbit.">De la o vreme ne tot punem aceeași întrebare. Cât de departe putem ajunge cu un singur buton? Până acum am sărit o prăpastie și am schimbat orbita unei rachete.</p>
+          <p data-en="We like choices that stick with you. In Dust to Watts, selling your energy reserves buys you a drone today. But who will turn the lights on in the shelter tomorrow?">Ne plac alegerile la care te mai gândești și după ce lași controllerul jos. În Dust to Watts, dacă îți vinzi rezerva de energie, îți poți lua o dronă azi. Dar mâine cine aprinde lumina în adăpost?</p>
           <a class="text-btn" href="#contact"><span data-en="Get in touch">Scrie-ne</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
@@ -217,7 +312,8 @@
       </div>
       <div class="footer-col">
         <h2 data-en="Studio">Studio</h2>
-        <a href="#jocuri" data-en="Games">Jocuri</a>
+        <a href="#proiecte" data-en="Projects">Proiecte</a>
+        <a href="#jocuri" data-en="Demos">Demo-uri</a>
         <a href="#studio" data-en="About us">Despre noi</a>
         <a href="#contact" data-en="Contact">Contact</a>
         <button data-page="company" data-en="Company details">Datele firmei</button>
@@ -248,7 +344,7 @@
         <h2 id="cookie-title" data-en="Cookie settings">Setări cookie-uri</h2>
         <button type="button" class="icon-btn" data-close aria-label="Închide" data-en-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
       </div>
-      <p data-en="Both games work with any settings. We don't use advertising or analytics.">Poți juca ambele jocuri cu orice setări. Nu folosim publicitate sau analiză de trafic.</p>
+      <p data-en="Both demos work with any settings. We don't use advertising or analytics.">Poți juca ambele demo-uri cu orice setări. Nu folosim publicitate sau analiză de trafic.</p>
       <div class="pref">
         <div><strong data-en="Essential">Strict necesare</strong><p data-en="One cookie remembers these choices for 180 days.">Un cookie reține aceste alegeri timp de 180 de zile.</p></div>
         <small data-en="Always on">Mereu active</small>
@@ -258,7 +354,7 @@
         <input type="checkbox" name="language" role="switch">
       </label>
       <label class="pref">
-        <span><strong data-en="High scores">Recorduri</strong><span data-en="Save your best score in each game on this device.">Salvează pe acest dispozitiv cel mai bun scor din fiecare joc.</span></span>
+        <span><strong data-en="High scores">Recorduri</strong><span data-en="Save your best score in each demo on this device.">Salvează pe acest dispozitiv cel mai bun scor din fiecare demo.</span></span>
         <input type="checkbox" name="scores" role="switch">
       </label>
       <p><button class="underlined" type="button" data-page="cookies" data-en="Cookie policy">Politica de cookie-uri</button></p>
@@ -279,12 +375,29 @@
   </dialog>
   <div id="status" role="status" hidden></div>
 
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <h2 id="viewer-title"></h2>
+      <button class="icon-btn" id="viewer-close" aria-label="Închide" data-en-label="Close" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <video id="trailer" controls playsinline preload="none" hidden></video>
+    <p id="video-fallback" hidden><a data-en="Open the trailer in a new tab" target="_blank" rel="noopener">Deschide trailerul într-o filă nouă</a></p>
+    <figure id="gallery" hidden>
+      <div class="gallery-photo"><img alt=""></div>
+      <figcaption>
+        <button id="image-prev" class="icon-btn" aria-label="Imaginea anterioară" data-en-label="Previous image"><svg aria-hidden="true"><use href="#next"/></svg></button>
+        <span aria-live="polite"></span>
+        <button id="image-next" class="icon-btn" aria-label="Imaginea următoare" data-en-label="Next image"><svg aria-hidden="true"><use href="#next"/></svg></button>
+      </figcaption>
+    </figure>
+  </dialog>
+
   <dialog id="arcade" aria-labelledby="game-title" aria-describedby="instructions">
     <div class="game-bar">
-      <h2 id="game-title"></h2>
+      <h2 id="game-title"><span></span> <small>Demo</small></h2>
       <button class="icon-btn audio" aria-label="Sunet" aria-pressed="false"><svg aria-hidden="true"><use href="#muted"/></svg></button>
       <button class="icon-btn" id="game-pause" aria-label="Pauză" data-en-label="Pause" disabled><svg aria-hidden="true"><use href="#pause"/></svg></button>
-      <button class="icon-btn" id="game-close" aria-label="Închide jocul" data-en-label="Close game"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      <button class="icon-btn" id="game-close" aria-label="Închide demo-ul" data-en-label="Close demo"><svg aria-hidden="true"><use href="#close"/></svg></button>
     </div>
     <div class="screen">
       <canvas id="game" tabindex="0" width="480" height="270" aria-labelledby="game-title" aria-describedby="instructions"></canvas>
