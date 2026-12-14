@@ -19,6 +19,13 @@ To add another project, duplicate the `.project` article in `index.html`. Give t
 
 The [browser demos](http://127.0.0.1:4173/#jocuri) are small, standalone examples for the website. Use Space, the up arrow or a tap to jump in Ember Run or switch orbits in Orbit Shift. Press P to pause or resume.
 
+### Deployment
+
+- **Live URL:** https://oddtuple.com (`www.oddtuple.com` redirects to apex)
+- **VPS Host:** `51.89.167.41` (`ubuntu`, SSH key-only auth)
+- **Web Server:** Caddy (`/etc/caddy/Caddyfile`, automatic Let's Encrypt HTTPS) serving `/var/www/oddtuple`
+- **Full Guide & Redeploy Steps:** See [DEPLOYMENT.md](DEPLOYMENT.md)
+
 ### Publishing checklist
 
 - Replace the example company registration, registered office and studio story in `index.html` and `privacy.js`. Confirm the privacy notice, providers, retention periods and terms before publishing.
