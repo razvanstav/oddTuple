@@ -44,6 +44,7 @@ The Sora and Press Start 2P font licences are in [assets/fonts](assets/fonts/).
 - **Twitch:** https://www.twitch.tv/oddtuple
 - **IGDB:** https://www.igdb.com/ *(logged in via Twitch `oddtuple`)*
 - **Game Jolt:** https://gamejolt.com/@oddtuple
+- **GamesPress:** https://www.gamespress.com/ *(account `oddtuple`)*
 - **Full Accounts Registry:** See [ACCOUNTS.md](ACCOUNTS.md)
 
 ## Brand Assets

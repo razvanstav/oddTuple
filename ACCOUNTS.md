@@ -18,6 +18,7 @@ All public handles use the username **`oddtuple`** (case-insensitive).
 | **Twitch** | `oddtuple` | https://www.twitch.tv/oddtuple | Active |
 | **IGDB** | `oddtuple` | https://www.igdb.com/ | Logged in via Twitch (`oddtuple`) |
 | **Game Jolt** | `@oddtuple` | https://gamejolt.com/@oddtuple | Active |
+| **GamesPress** | `oddtuple` | https://www.gamespress.com/ | Active (press releases & media) |
 
 ## Distribution, Code & Infrastructure
 
