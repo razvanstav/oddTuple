@@ -153,6 +153,17 @@ async function lintSuite() {
     fail('HTML local asset references valid: index.html', `Missing: ${missingRefs.join(', ')}`);
   }
 
+  // Match the static footer against the entity recorded for Steamworks.
+  const accounts = await readFile(join(ROOT, 'ACCOUNTS.md'), 'utf8');
+  const steamCompany = accounts.match(/\*\*Steamworks\*\*.*Legal entity: `([^`]+)`/)?.[1];
+  const footerCompany = html.match(/<p id="company-name">([^<]+)<\/p>/)?.[1];
+  const legal = await readFile(join(ROOT, 'privacy.js'), 'utf8');
+  if (steamCompany && footerCompany === steamCompany && !/Odd Tuple Games S\.R\.L\.|Pixelilor|00000000|J00\/0000/.test(html + legal)) {
+    pass('Steamworks company matches footer and sample details are absent');
+  } else {
+    fail('Company details', 'Check the Steamworks entry, footer and legal notices');
+  }
+
   // 5. WebVTT subtitle format validation
   const vttFiles = allFiles.filter((f) => extname(f) === '.vtt');
   for (const file of vttFiles) {

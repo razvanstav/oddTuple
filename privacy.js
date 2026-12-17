@@ -130,27 +130,26 @@
   for (const button of all('[data-settings]')) button.addEventListener('click', showSettings);
   for (const button of all('[data-close]')) button.addEventListener('click', () => button.closest('dialog').close());
 
-  // Demonstration company details. Replace them along with the footer before publishing.
   const address = $('.email a').outerHTML;
   const agency = '<a href="https://www.dataprotection.ro/" target="_blank" rel="noopener noreferrer">ANSPDCP</a>';
   const dispute = '<a href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener noreferrer">ANPC – SAL</a>';
-  const company = 'Odd Tuple Games S.R.L.';
-  const locationRO = 'Strada Pixelilor nr. 8, București, România';
-  const locationEN = '8 Pixelilor Street, Bucharest, Romania';
+  const company = $('#company-name').innerHTML;
+  const taxId = '49108693';
+  const registration = 'J34/777/2023';
+  const locationRO = 'Strada Dunării nr. 129-135, bl. F2, sc. A, et. 3, ap. 15, Alexandria, jud. Teleorman, România';
+  const locationEN = '129-135 Dunării Street, Building F2, Entrance A, 3rd floor, Apt. 15, Alexandria, Teleorman County, Romania';
   const pages = {
     company: {
       ro: ['Datele firmei', `
         <h3>${company}</h3>
         <p>Sediul social<br>${locationRO}</p>
-        <p>CUI 00000000<br>Reg. com. J00/0000/2026</p>
-        <p>Contact<br>${address}</p>
-        <p class="draft">Date demonstrative. Identitatea juridică și sediul urmează să fie confirmate.</p>`],
+        <p>CUI ${taxId}<br>Nr. de ordine în Registrul Comerțului ${registration}</p>
+        <p>Contact<br>${address}</p>`],
       en: ['Company details', `
         <h3>${company}</h3>
         <p>Registered office<br>${locationEN}</p>
-        <p>Tax ID 00000000<br>Trade register J00/0000/2026</p>
-        <p>Contact<br>${address}</p>
-        <p class="draft">Sample details. The legal identity and registered office are pending confirmation.</p>`]
+        <p>Tax ID (CUI) ${taxId}<br>Trade register number ${registration}</p>
+        <p>Contact<br>${address}</p>`]
     },
     cookies: {
       ro: ['Politica de cookie-uri', `
@@ -172,7 +171,7 @@
     },
     privacy: {
       ro: ['Confidențialitate', `
-        <p>Operatorul este ${company}, ${locationRO}. Pentru întrebări sau cereri privind datele personale, scrie la ${address}.</p>
+        <p>Operatorul de date este ${company}, cu sediul social la adresa ${locationRO}. Pentru întrebări sau cereri privind datele personale, scrie la ${address}.</p>
         <h3>Vizită și demo-uri</h3>
         <p>Demo-urile rulează în browser, fără cont. Pentru a livra și proteja pagina, serviciul de găzduire primește informații tehnice precum adresa IP, ora și resursa solicitată. Temeiul este interesul nostru legitim de a asigura funcționarea și securitatea site-ului.</p>
         <p>Salvăm limba și recordurile local, numai cu consimțământul tău. Îl poți retrage oricând din setările de cookie-uri. Retragerea nu afectează prelucrarea anterioară.</p>
@@ -181,9 +180,9 @@
         <p>Furnizorul de e-mail procesează corespondența. Păstrăm mesajele până la soluționarea cererii și cel mult 12 luni după aceasta, dacă nu avem un motiv legal de a le păstra mai mult. Site-urile externe au politici proprii.</p>
         <h3>Drepturile tale</h3>
         <p>Poți solicita accesul, rectificarea, ștergerea, restricționarea ori portabilitatea datelor, după caz, și te poți opune prelucrării bazate pe interes legitim. Poți depune o plângere la ${agency}.</p>
-        <p class="draft">Versiune demonstrativă. Datele operatorului, furnizorii și termenele de păstrare urmează să fie confirmate.</p>`],
+        <p class="draft">Furnizorii și termenele de păstrare urmează să fie confirmate.</p>`],
       en: ['Privacy policy', `
-        <p>The data controller is ${company}, ${locationEN}. For privacy questions and requests, write to ${address}.</p>
+        <p>The data controller is ${company}, with its registered office at ${locationEN}. For privacy questions and requests, write to ${address}.</p>
         <h3>Visiting and playing</h3>
         <p>The demos run in your browser without an account. To serve and protect the site, the hosting provider receives technical information such as your IP address, the time and the requested resource. Our legal basis is our legitimate interest in keeping the site available and secure.</p>
         <p>We save language and high scores locally with your consent. You can withdraw it at any time in Cookie settings. This does not affect the lawfulness of processing before withdrawal.</p>
@@ -192,11 +191,11 @@
         <p>Our email provider processes the correspondence. We retain messages until we resolve the enquiry and for up to 12 months afterwards unless there is a legal reason to keep them longer. External websites have their own policies.</p>
         <h3>Your rights</h3>
         <p>You may request access, correction, erasure, restriction or portability, where applicable, and object to processing based on legitimate interest. You may complain to ${agency}.</p>
-        <p class="draft">Preview. Controller details, providers and retention periods are pending confirmation.</p>`]
+        <p class="draft">Providers and retention periods are pending confirmation.</p>`]
     },
     terms: {
       ro: ['Termeni și condiții', `
-        <p>Acesta este site-ul de prezentare al ${company}, ${locationRO}. Ne poți contacta la ${address}.</p>
+        <p>Site-ul Odd Tuple Games este administrat de ${company}, cu sediul social la adresa ${locationRO}. Ne poți contacta la ${address}.</p>
         <h3>Demo-urile</h3>
         <p>Ember Run și Orbit Shift sunt demo-uri gratuite pentru browser. Nu cerem un cont, nu vindem produse și nu procesăm plăți pe site. Recordurile sunt locale și pot fi pierdute la ștergerea datelor din browser.</p>
         <h3>Conținut</h3>
@@ -204,7 +203,7 @@
         <h3>Întrebări și sesizări</h3>
         <p>Scrie-ne dacă ai o problemă. Ai la dispoziție și platforma de soluționare alternativă a litigiilor ${dispute}. Acești termeni nu limitează drepturile legale ale consumatorilor.</p>`],
       en: ['Terms of use', `
-        <p>This is the website of ${company}, ${locationEN}. You can reach us at ${address}.</p>
+        <p>The Odd Tuple Games website is operated by ${company}, with its registered office at ${locationEN}. You can reach us at ${address}.</p>
         <h3>The demos</h3>
         <p>Ember Run and Orbit Shift are free browser demos. We do not require accounts, sell products or process payments. High scores are local and may be lost if you clear your browser data.</p>
         <h3>Content</h3>

@@ -28,7 +28,8 @@ The [browser demos](http://127.0.0.1:4173/#jocuri) are small, standalone example
 
 ### Publishing checklist
 
-- Replace the example company registration, registered office and studio story in `index.html` and `privacy.js`. Confirm the privacy notice, providers, retention periods and terms before publishing.
+- Keep the legal name in the `index.html` footer in sync with the Steamworks entry in `ACCOUNTS.md`. The legal notices reuse it. Check the [registration details and registered office](https://firme.deev.ro/blockchain-locksmiths-srl-49108693) in `privacy.js` in both languages.
+- Review the studio story, privacy notice, providers, retention periods and terms before publishing.
 - Serve `index.html`, `style.css`, `privacy.css`, `main.js`, `privacy.js`, `assets/` and `games/` together over HTTPS. Set an absolute `og:image` URL for the final domain.
 - Serve MP4 video with byte-range support and WebVTT subtitles as `text/vtt`. Both trailer cuts are 720p web exports of the studio's 90-second trailers, “La șase” and “At Six”.
 - Verify the [ANPC consumer link](https://www.anpc.ro/), [SAL artwork](https://www.anpc.ro/sal) and [SAL destination](https://reclamatiisal.anpc.ro/). The footer uses ANPC’s own online pictogram at 250 × 50 CSS pixels.
