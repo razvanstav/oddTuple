@@ -15,7 +15,7 @@ The [Projects section](http://127.0.0.1:4173/#proiecte) features Dust to Watts. 
 To add another project, duplicate the `.project` article in `index.html`. Give the article and heading unique IDs, update `aria-labelledby` and edit the Romanian text and English `data-en` attributes.
 
 - Set the main image in `.enlarge` to match the first thumbnail. Each `.filmstrip` button links to a large image with `data-full`. Its child image supplies a small preview and bilingual captions via `alt` and `data-en-alt`.
-- The optional trailer button uses `data-trailer` as a filename prefix for matching `-ro.mp4`, `-en.mp4`, `-ro.vtt` and `-en.vtt` files in `assets/`.
+- The optional trailer button uses `data-trailer` as a filename prefix for matching `-ro.mp4`, `-en.mp4`, `-ro.vtt` and `-en.vtt` files in `assets/`. Change `data-trailer-version` when replacing the videos so browsers fetch the new cuts.
 
 The [browser demos](http://127.0.0.1:4173/#jocuri) are small, standalone examples for the website. Use Space, the up arrow or a tap to jump in Ember Run or switch orbits in Orbit Shift. Press P to pause or resume.
 

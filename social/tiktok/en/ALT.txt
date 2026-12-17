@@ -2,7 +2,7 @@ ALT TEXT FOR THE PHOTO CAROUSELS
 
 02   /   DUST TO WATTS
 
-1. The sun rises over Earth as seen from space. You have 30 days to store sunlight before 730 nights without a sunrise.
+1. The sun rises over Earth as seen from space. You have 45 days to store sunlight before 730 nights without a sunrise.
 2. A control panel shows the local reserve at 100%. Pressing “Sell all” leaves you with 0 kWh.
 3. A drone washes solar panels by a field of sunflowers. Selling your power lets you buy your first drone.
 4. A corridor lined with glowing green batteries leads to a door marked Aurora. Saving the energy provides power for shelters across 47 countries.

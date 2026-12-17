@@ -311,7 +311,8 @@
       captions.src = source + '.vtt';
       captions.default = true;
       trailer.replaceChildren(captions);
-      trailer.src = source + '.mp4';
+      const version = watch.dataset.trailerVersion;
+      trailer.src = source + '.mp4' + (version ? '?v=' + encodeURIComponent(version) : '');
       captions.track.mode = 'showing';
       $('#video-fallback a').href = trailer.src;
       if (soundOn) sound.setEnabled(false);
