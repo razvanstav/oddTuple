@@ -6,7 +6,7 @@ Registry of all official **Odd Tuple** social, distribution, and infrastructure 
 
 ## Social & Community Accounts
 
-All public handles use the username **`oddtuple`** (case-insensitive).
+The studio uses **`odd.tuple.games`** on TikTok and **`oddtuple`** (case-insensitive) on its other social platforms.
 
 | Platform | Username / Handle | URL | Notes |
 | :--- | :--- | :--- | :--- |
@@ -14,6 +14,7 @@ All public handles use the username **`oddtuple`** (case-insensitive).
 | **Email** | `office@oddtuple.com` | mailto:office@oddtuple.com | Official studio & legal contact |
 | **X (Twitter)** | `@oddtuple` | https://x.com/oddtuple | Active |
 | **YouTube** | `@OddTuple` | https://www.youtube.com/@OddTuple | Active |
+| **TikTok** | `@odd.tuple.games` | https://www.tiktok.com/@odd.tuple.games | Active, registered with `office@oddtuple.com` |
 | **Reddit** | `u/OddTuple` | https://www.reddit.com/user/OddTuple/ | Active |
 | **Twitch** | `oddtuple` | https://www.twitch.tv/oddtuple | Active |
 | **IGDB** | `oddtuple` | https://www.igdb.com/ | Logged in via Twitch (`oddtuple`) |
@@ -31,7 +32,6 @@ All public handles use the username **`oddtuple`** (case-insensitive).
 
 ## Planned / Next Accounts
 
-- [ ] **TikTok** (`@oddtuple`)
 - [ ] **Discord** (Official Odd Tuple server)
 - [ ] **Bluesky** (`@oddtuple.com`)
 - [ ] **Instagram** (`@oddtuple`)

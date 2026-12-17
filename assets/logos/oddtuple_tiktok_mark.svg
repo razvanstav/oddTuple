@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 263" shape-rendering="crispEdges">
+  <title>Odd Tuple Games</title>
+  <path fill="#F4F6FA" d="M50 0h25v25H50v50H25v114h25v49h25v25H50v-25H25v-49H0V75h25V25h25zM400 0h-25v25h25v50h25v114h-25v49h-25v25h25v-25h25v-49h25V75h-25V25h-25zM200 169h50v69h-25v-24h-25zM200 238h25v25h-25z"/>
+  <path fill="#FF5A36" d="M90 58h92v92H90z"/>
+  <path fill="#F4F6FA" d="M108 77h18v18h-18z"/>
+  <path fill="#00E5FF" d="M268 104h25v25h-25zM293 79h50v25h-50zM343 104h25v25h-25z"/>
+</svg>

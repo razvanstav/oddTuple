@@ -40,6 +40,7 @@ The Sora and Press Start 2P font licences are in [assets/fonts](assets/fonts/).
 
 - **X (Twitter):** https://x.com/oddtuple
 - **YouTube:** https://www.youtube.com/@OddTuple
+- **TikTok** — [@odd.tuple.games](https://www.tiktok.com/@odd.tuple.games)
 - **Reddit:** https://www.reddit.com/user/OddTuple/
 - **Twitch:** https://www.twitch.tv/oddtuple
 - **IGDB:** https://www.igdb.com/ *(logged in via Twitch `oddtuple`)*
@@ -49,7 +50,7 @@ The Sora and Press Start 2P font licences are in [assets/fonts](assets/fonts/).
 
 ## Brand Assets
 
-All social media and logo assets are located in [`assets/logos/`](assets/logos/):
+Profile images and logos are in [`assets/logos/`](assets/logos/). The [TikTok kit](social/tiktok/README.md) includes Romanian and English teasers, photo carousels, captions and original artwork.
 
 | Platform | Asset | Dimensions |
 | :--- | :--- | :--- |
@@ -62,6 +63,9 @@ All social media and logo assets are located in [`assets/logos/`](assets/logos/)
 | YouTube | `oddtuple_yt_banner.png` | `2560×1440` |
 | YouTube | `oddtuple_yt_watermark.png` | `150×150` (transparent) |
 | YouTube | `oddtuple_yt_watermark_solid.png` | `150×150` (solid `#0D111C`) |
+| TikTok | `oddtuple_tiktok_avatar.png` | `1080×1080` (solid `#0D111C`) |
+| TikTok | `oddtuple_tiktok_watermark.png` | `900×526` (transparent) |
+| TikTok | `oddtuple_tiktok_mark.svg` | Scalable social icon |
 
 ### Color Palette
 
