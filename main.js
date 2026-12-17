@@ -46,7 +46,8 @@
     document.title = t('Odd Tuple Games — Studio indie de jocuri', 'Odd Tuple Games — Indie game studio');
     $('meta[name="description"]').content = t(
       descriptionRO,
-      'Explore Dust to Watts from Romanian indie studio Odd Tuple Games. Watch the trailer and play two browser demos.'
+      // 'Explore Dust to Watts from Romanian indie studio Odd Tuple Games. Watch the trailer and play two browser demos.'
+      'Odd Tuple Games is an indie game studio from Romania. Play two demos right in your browser.'
     );
     for (const translate of translations) translate();
     for (const gallery of galleries) gallery.updateCaption();
